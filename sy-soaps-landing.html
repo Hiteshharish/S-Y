@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>S&Y Handmade Soaps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F9F4EC;
+    --warm-white: #FDF9F3;
+    --sand: #E8D9C4;
+    --terracotta: #C07850;
+    --clay: #A0603A;
+    --sage: #8A9E82;
+    --deep-green: #3D5242;
+    --bark: #5C3D2E;
+    --text-dark: #2C1F15;
+    --text-mid: #6B4F3A;
+    --text-light: #9C8370;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(249,244,236,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,120,80,0.15);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--bark);
+  }
+  .nav-logo span { color: var(--terracotta); font-style: italic; }
+
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .nav-cta {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: var(--terracotta);
+    border: none;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--clay); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    animation: fadeLeft 1s 0.3s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--sage);
+    display: inline-block;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+    font-weight: 300;
+    line-height: 1.06;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-light);
+    max-width: 400px;
+    margin-bottom: 52px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 32px;
+  }
+
+  .btn-primary {
+    background: var(--deep-green);
+    color: var(--warm-white);
+    border: none;
+    padding: 16px 42px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--bark); transform: translateY(-2px); }
+
+  .btn-link {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    border-bottom: 1px solid var(--sand);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-link:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+  .hero-right {
+    position: relative;
+    background: var(--sand);
+    overflow: hidden;
+    animation: fadeRight 1s 0.5s ease both;
+  }
+
+  .hero-soap-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 60% 40%, rgba(192,120,80,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 30% 70%, rgba(138,158,130,0.22) 0%, transparent 60%),
+      linear-gradient(135deg, #E8D9C4 0%, #D4C0A4 50%, #C8B090 100%);
+  }
+
+  .soap-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* SVG Soap bars */
+  .soap-stack { filter: drop-shadow(0 20px 40px rgba(44,31,21,0.25)); }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 60px; right: 50px;
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: var(--deep-green);
+    color: var(--warm-white);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.6;
+    animation: spin 20s linear infinite;
+  }
+  .badge-center {
+    position: absolute;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: var(--deep-green);
+    z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .badge-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .badge-ring svg {
+    animation: spin 20s linear infinite;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--deep-green);
+    color: var(--warm-white);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-inner span {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0 40px;
+  }
+  .marquee-inner .dot {
+    color: var(--terracotta);
+    margin: 0 10px;
+    font-size: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .about-left {
+    background: var(--cream);
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 24px;
+  }
+
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.18;
+    color: var(--text-dark);
+    margin-bottom: 28px;
+  }
+  .about-title em { font-style: italic; color: var(--clay); }
+
+  .about-text {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .about-stats {
+    display: flex; gap: 48px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--sand);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--terracotta);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .about-right {
+    background: var(--bark);
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+  }
+  .about-pattern {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 30px,
+      rgba(255,255,255,0.03) 30px, rgba(255,255,255,0.03) 31px
+    );
+  }
+  .about-quote {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px;
+    text-align: center;
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: var(--terracotta);
+    line-height: 0.5;
+    margin-bottom: 32px;
+    opacity: 0.7;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.55;
+    max-width: 380px;
+  }
+  .quote-attr {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-top: 32px;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 120px 80px;
+    background: var(--warm-white);
+  }
+
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 72px;
+  }
+
+  .products-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text-dark);
+  }
+  .products-title em { font-style: italic; color: var(--terracotta); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .product-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .product-img {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .product-img { transform: scale(1.03); }
+
+  .product-card:nth-child(1) .product-img { background: linear-gradient(145deg, #D4B896 0%, #B8956A 100%); }
+  .product-card:nth-child(2) .product-img { background: linear-gradient(145deg, #A8BC9E 0%, #7A9A72 100%); }
+  .product-card:nth-child(3) .product-img { background: linear-gradient(145deg, #C4A882 0%, #9A7A56 100%); }
+
+  .product-soap-icon {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .product-info {
+    padding: 28px 0 12px;
+  }
+  .product-category {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--terracotta);
+  }
+
+  /* ── INGREDIENTS ── */
+  .ingredients {
+    background: var(--deep-green);
+    padding: 120px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ingredients::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(138,158,130,0.15) 0%, transparent 60%);
+  }
+
+  .ingredients-inner { position: relative; z-index: 1; }
+
+  .ingredients-header {
+    margin-bottom: 72px;
+    max-width: 560px;
+  }
+  .ingredients-header .section-label { color: var(--sage); }
+  .ingredients-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.12;
+    color: var(--cream);
+    margin-top: 16px;
+  }
+
+  .ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .ingredient-item {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 32px;
+  }
+  .ingredient-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 20px;
+  }
+  .ingredient-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .ingredient-desc {
+    font-size: 0.82rem;
+    color: rgba(253,249,243,0.55);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── PROCESS ── */
+  .process {
+    padding: 120px 80px;
+    background: var(--cream);
+  }
+  .process-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .process-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300;
+    color: var(--text-dark);
+    line-height: 1.15;
+  }
+  .process-title em { font-style: italic; color: var(--terracotta); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: var(--sand);
+  }
+
+  .process-step {
+    padding: 0 32px;
+    text-align: center;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    margin: 0 auto 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--terracotta);
+    position: relative; z-index: 1;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 120px 80px;
+    background: var(--warm-white);
+  }
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .testimonials-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    color: var(--text-dark);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .testimonial-card {
+    background: var(--cream);
+    padding: 44px 40px;
+    border-bottom: 3px solid var(--sand);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .testimonial-card:hover { border-color: var(--terracotta); transform: translateY(-4px); }
+
+  .testimonial-stars {
+    color: var(--terracotta);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text-dark);
+    line-height: 1.65;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .testimonial-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--terracotta);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.12;
+  }
+  .cta-title em { font-style: italic; }
+  .cta-sub {
+    font-size: 0.9rem;
+    color: rgba(253,249,243,0.7);
+    margin-top: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .btn-white {
+    background: var(--warm-white);
+    color: var(--terracotta);
+    border: none;
+    padding: 18px 48px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-white:hover { background: var(--cream); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: var(--cream);
+    padding: 80px 80px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .nav-logo {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    display: block;
+    color: var(--cream);
+  }
+  .footer-brand .nav-logo span { color: var(--terracotta); }
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(249,244,236,0.5);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 280px;
+  }
+  .footer-col-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a {
+    font-size: 0.85rem;
+    color: rgba(249,244,236,0.55);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(249,244,236,0.35);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeLeft { from { opacity:0; transform:translateX(-40px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes fadeRight { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes float { 0%,100% { transform: translateY(0px) rotate(-3deg); } 50% { transform: translateY(-18px) rotate(-3deg); } }
+  @keyframes float2 { 0%,100% { transform: translateY(0px) rotate(5deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>&</span>Y</div>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Small batch · Handcrafted with love</p>
+    <h1 class="hero-title">
+      Nature's<br>
+      <em>finest</em><br>
+      in every bar
+    </h1>
+    <p class="hero-desc">
+      Each S&amp;Y soap is handcrafted in small batches using cold-pressed botanical oils, 
+      raw shea butter, and herbs grown with intention. No shortcuts. No synthetics. 
+      Just pure, skin-loving goodness.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Collection</a>
+      <a href="#about" class="btn-link">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-soap-bg"></div>
+    <div class="soap-visual">
+      <svg class="soap-stack" width="320" height="380" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bottom soap bar -->
+        <g style="animation: float2 5s ease-in-out infinite; transform-origin: center;">
+          <rect x="40" y="260" width="240" height="90" rx="14" fill="#8A6040" opacity="0.9"/>
+          <rect x="40" y="260" width="240" height="20" rx="14" fill="#9A7050" opacity="0.5"/>
+          <text x="160" y="312" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" fill="rgba(255,255,255,0.45)" letter-spacing="3">S &amp; Y</text>
+          <!-- Embossed lines -->
+          <line x1="60" y1="290" x2="260" y2="290" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="60" y1="300" x2="260" y2="300" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        </g>
+        <!-- Middle soap bar -->
+        <g style="animation: float 6s ease-in-out infinite; transform-origin: center;">
+          <rect x="55" y="170" width="220" height="85" rx="14" fill="#7A9A72" opacity="0.88"/>
+          <rect x="55" y="170" width="220" height="18" rx="14" fill="#8AAA82" opacity="0.5"/>
+          <text x="165" y="218" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="12" fill="rgba(255,255,255,0.5)" letter-spacing="3">SAGE · MINT</text>
+          <line x1="75" y1="198" x2="255" y2="198" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        </g>
+        <!-- Top soap bar -->
+        <g style="animation: float2 7s ease-in-out infinite 0.5s; transform-origin: center;">
+          <rect x="70" y="80" width="200" height="80" rx="14" fill="#C07850" opacity="0.9"/>
+          <rect x="70" y="80" width="200" height="16" rx="14" fill="#D08860" opacity="0.5"/>
+          <text x="170" y="126" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="12" fill="rgba(255,255,255,0.55)" letter-spacing="3">ROSE · CLAY</text>
+          <circle cx="170" cy="142" r="3" fill="rgba(255,255,255,0.2)"/>
+          <line x1="90" y1="108" x2="250" y2="108" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        </g>
+        <!-- Botanicals scattered -->
+        <circle cx="80" cy="200" r="4" fill="rgba(138,158,130,0.6)"/>
+        <circle cx="250" cy="240" r="3" fill="rgba(192,120,80,0.5)"/>
+        <circle cx="120" cy="60" r="5" fill="rgba(138,158,130,0.4)"/>
+        <circle cx="270" cy="150" r="3" fill="rgba(192,120,80,0.4)"/>
+        <circle cx="50" cy="140" r="2" fill="rgba(253,249,243,0.4)"/>
+      </svg>
+    </div>
+    <!-- Rotating badge -->
+    <div class="hero-badge" style="position:absolute;bottom:50px;right:40px;width:100px;height:100px;">
+      <div class="badge-center" style="width:100px;height:100px;background:var(--deep-green);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+        <svg width="100" height="100" viewBox="0 0 100 100" style="position:absolute;inset:0;animation:spin 15s linear infinite;">
+          <path id="curve" d="M 50,50 m -35,0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none"/>
+          <text font-size="9" fill="rgba(253,249,243,0.75)" font-family="Jost,sans-serif" letter-spacing="3.5">
+            <textPath href="#curve">HANDCRAFTED · NATURAL · PURE ·</textPath>
+          </text>
+        </svg>
+        <span style="font-family:Cormorant Garamond,serif;font-size:1.1rem;color:var(--cream);position:relative;z-index:1;">S&amp;Y</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Handmade with Love</span><span class="dot">✦</span>
+    <span>Cold Process Method</span><span class="dot">✦</span>
+    <span>100% Natural Ingredients</span><span class="dot">✦</span>
+    <span>Cruelty Free</span><span class="dot">✦</span>
+    <span>Sustainable Packaging</span><span class="dot">✦</span>
+    <span>Small Batch Production</span><span class="dot">✦</span>
+    <span>Handmade with Love</span><span class="dot">✦</span>
+    <span>Cold Process Method</span><span class="dot">✦</span>
+    <span>100% Natural Ingredients</span><span class="dot">✦</span>
+    <span>Cruelty Free</span><span class="dot">✦</span>
+    <span>Sustainable Packaging</span><span class="dot">✦</span>
+    <span>Small Batch Production</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <p class="section-label">Our Story</p>
+    <h2 class="about-title">Made with <em>intention,</em><br>crafted with care</h2>
+    <p class="about-text">
+      S&amp;Y was born in a small kitchen, where two friends shared a passion for 
+      botanicals, clean beauty, and the meditative art of soap-making.
+    </p>
+    <p class="about-text">
+      Every bar we make starts with the same question: would we put this on our own skin? 
+      We source responsibly, formulate thoughtfully, and cure patiently — 
+      because great soap takes time.
+    </p>
+    <div class="about-stats">
+      <div>
+        <span class="stat-num">48+</span>
+        <span class="stat-label">Unique Recipes</span>
+      </div>
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Natural Ingredients</span>
+      </div>
+      <div>
+        <span class="stat-num">6wk</span>
+        <span class="stat-label">Cure Time</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="about-pattern"></div>
+    <div class="about-quote">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">We believe the things you put on your body should be as pure as the things you put in it.</p>
+      <p class="quote-attr">— S &amp; Y, Founders</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <p class="section-label">Our Collection</p>
+      <h2 class="products-title">Bars made to<br><em>delight your skin</em></h2>
+    </div>
+    <a href="#" class="btn-link">View all products</a>
+  </div>
+  <div class="products-grid">
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-soap-icon">
+          <svg width="160" height="200" viewBox="0 0 160 200" fill="none">
+            <rect x="20" y="50" width="120" height="100" rx="16" fill="rgba(255,255,255,0.25)"/>
+            <text x="80" y="105" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" fill="rgba(255,255,255,0.7)" letter-spacing="2">ROSE CLAY</text>
+            <circle cx="80" cy="30" r="12" fill="rgba(255,255,255,0.2)"/>
+            <circle cx="50" cy="165" r="7" fill="rgba(255,255,255,0.15)"/>
+            <circle cx="115" cy="160" r="5" fill="rgba(255,255,255,0.12)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Face · Body</p>
+        <h3 class="product-name">Rose Clay Bar</h3>
+        <p class="product-desc">Gentle kaolin clay with rose hip oil and real dried petals. Deep cleansing for sensitive skin.</p>
+        <span class="product-price">₹380</span>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-soap-icon">
+          <svg width="160" height="200" viewBox="0 0 160 200" fill="none">
+            <rect x="20" y="50" width="120" height="100" rx="16" fill="rgba(255,255,255,0.25)"/>
+            <text x="80" y="105" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" fill="rgba(255,255,255,0.7)" letter-spacing="2">SAGE MINT</text>
+            <ellipse cx="80" cy="30" rx="14" ry="10" fill="rgba(255,255,255,0.2)"/>
+            <rect x="60" y="155" width="10" height="20" rx="3" fill="rgba(255,255,255,0.15)" transform="rotate(-10 65 165)"/>
+            <rect x="90" y="158" width="8" height="16" rx="3" fill="rgba(255,255,255,0.12)" transform="rotate(8 94 166)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Body · Refresh</p>
+        <h3 class="product-name">Sage &amp; Mint Bar</h3>
+        <p class="product-desc">Invigorating blend of peppermint and garden sage. Perfect morning pick-me-up for the senses.</p>
+        <span class="product-price">₹340</span>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-soap-icon">
+          <svg width="160" height="200" viewBox="0 0 160 200" fill="none">
+            <rect x="20" y="50" width="120" height="100" rx="16" fill="rgba(255,255,255,0.25)"/>
+            <text x="80" y="105" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" fill="rgba(255,255,255,0.7)" letter-spacing="2">OAT HONEY</text>
+            <polygon points="80,18 86,32 100,32 89,41 93,55 80,46 67,55 71,41 60,32 74,32" fill="rgba(255,255,255,0.22)"/>
+            <circle cx="55" cy="165" r="6" fill="rgba(255,255,255,0.15)"/>
+            <circle cx="108" cy="162" r="4" fill="rgba(255,255,255,0.1)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Nourish · Soothe</p>
+        <h3 class="product-name">Oat &amp; Honey Bar</h3>
+        <p class="product-desc">Rich raw honey with colloidal oatmeal. Deeply moisturising, ideal for dry or irritated skin.</p>
+        <span class="product-price">₹360</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients" id="ingredients">
+  <div class="ingredients-inner">
+    <div class="ingredients-header">
+      <p class="section-label">What Goes Inside</p>
+      <h2 class="ingredients-title">Only the good stuff.<br>Always.</h2>
+    </div>
+    <div class="ingredients-grid">
+      <div class="ingredient-item">
+        <svg class="ingredient-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" fill="rgba(192,120,80,0.2)" stroke="rgba(192,120,80,0.5)" stroke-width="1"/>
+          <path d="M24 12 C24 12 14 20 14 28 C14 34 18.5 38 24 38 C29.5 38 34 34 34 28 C34 20 24 12 24 12Z" fill="rgba(192,120,80,0.5)"/>
+        </svg>
+        <h3 class="ingredient-name">Shea Butter</h3>
+        <p class="ingredient-desc">Raw, unrefined shea from West Africa. Rich in vitamins A, E, and fatty acids that deeply moisturise.</p>
+      </div>
+      <div class="ingredient-item">
+        <svg class="ingredient-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" fill="rgba(138,158,130,0.2)" stroke="rgba(138,158,130,0.5)" stroke-width="1"/>
+          <ellipse cx="24" cy="24" rx="10" ry="14" fill="rgba(138,158,130,0.5)"/>
+          <line x1="24" y1="10" x2="24" y2="38" stroke="rgba(138,158,130,0.7)" stroke-width="1.5"/>
+        </svg>
+        <h3 class="ingredient-name">Olive Oil</h3>
+        <p class="ingredient-desc">Cold-pressed extra virgin olive oil. A centuries-old skin emollient packed with oleic acid.</p>
+      </div>
+      <div class="ingredient-item">
+        <svg class="ingredient-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" fill="rgba(253,249,243,0.1)" stroke="rgba(253,249,243,0.3)" stroke-width="1"/>
+          <polygon points="24,12 28,20 37,21 31,27 33,36 24,31 15,36 17,27 11,21 20,20" fill="rgba(253,249,243,0.4)"/>
+        </svg>
+        <h3 class="ingredient-name">Raw Honey</h3>
+        <p class="ingredient-desc">Local wildflower honey with natural enzymes and antibacterial properties for clear, radiant skin.</p>
+      </div>
+      <div class="ingredient-item">
+        <svg class="ingredient-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" fill="rgba(138,158,130,0.15)" stroke="rgba(138,158,130,0.4)" stroke-width="1"/>
+          <path d="M24 36 C24 36 12 28 12 20 C12 15 17 12 24 16 C31 12 36 15 36 20 C36 28 24 36 24 36Z" fill="rgba(138,158,130,0.5)"/>
+        </svg>
+        <h3 class="ingredient-name">Botanicals</h3>
+        <p class="ingredient-desc">Dried herbs, flowers and clays sourced from organic farms. Every bar has a story growing in it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <p class="section-label" style="text-align:center;">How We Make It</p>
+    <h2 class="process-title">The <em>cold process</em> way</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Source &amp; Select</h3>
+      <p class="step-desc">We handpick every ingredient, favouring local organic farms and ethical suppliers who share our values.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Mix &amp; Pour</h3>
+      <p class="step-desc">Oils are blended at precise temperatures, combined with lye water and botanicals, then poured into moulds.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Cut &amp; Cure</h3>
+      <p class="step-desc">Each loaf is hand-cut into bars and left to cure for six full weeks, developing a mild, long-lasting lather.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Wrap &amp; Ship</h3>
+      <p class="step-desc">Bars are wrapped in recycled kraft paper and shipped to you with care — beautiful inside and out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <p class="section-label">Happy Skin, Happy People</p>
+    <h2 class="testimonials-title">What our customers say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"My skin has never felt better. I switched to S&Y six months ago and I've never looked back — the Rose Clay bar is my absolute holy grail."</p>
+      <p class="testimonial-author">Priya M. · Bangalore</p>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I bought a gift set for my mother and she called me immediately to ask for more. The packaging is gorgeous and the soap smells incredible."</p>
+      <p class="testimonial-author">Arjun K. · Mumbai</p>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Finally a soap that doesn't leave my skin dry. The Oat &amp; Honey bar is so gentle — even my kids use it now. Worth every rupee."</p>
+      <p class="testimonial-author">Sana R. · Delhi</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div>
+    <h2 class="cta-title">Ready to treat<br><em>your skin right?</em></h2>
+    <p class="cta-sub">Join thousands of customers who've made the switch to handmade, natural soap. Free shipping on orders above ₹999.</p>
+  </div>
+  <button class="btn-white">Shop the Collection</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">S<span>&</span>Y</span>
+      <p class="footer-tagline">Small-batch handmade soaps crafted with natural botanicals, cold-pressed oils, and a whole lot of love.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Shop</p>
+      <ul class="footer-links">
+        <li><a href="#">All Soaps</a></li>
+        <li><a href="#">Face Bars</a></li>
+        <li><a href="#">Body Bars</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">Seasonal</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Ingredients</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Connect</p>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">hello@sysoaps.com</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 S&Y Handmade Soaps. All rights reserved.</p>
+    <p class="footer-copy">Made with love · Natural · Handcrafted</p>
+  </div>
+</footer>
+
+</body>
+</html>
